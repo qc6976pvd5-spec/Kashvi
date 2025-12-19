@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Kashvi! 🎉</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffb6c1;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* Heading */
+h1 { font-size: 50px; text-shadow: 2px 2px #ff69b4; margin-top: 20px; }
+
+/* Candle */
+.candle { width: 30px; height: 80px; background: #fff; margin: 20px auto; position: relative; border-radius: 5px; }
+.flame { width: 20px; height: 30px; background: orange; border-radius: 50%; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); animation: flicker 0.3s infinite alternate; cursor: pointer; }
+@keyframes flicker { 0% { transform: translateX(-50%) scaleY(1); opacity:1; } 100% { transform: translateX(-50%) scaleY(1.2); opacity:0.8; } }
+
+/* Falling hearts */
+.heart { position: absolute; font-size: 20px; animation: fall 5s linear infinite; }
+@keyframes fall { 0% { transform: translateY(-50px) rotate(0deg); } 100% { transform: translateY(100vh) rotate(360deg); } }
+
+/* Balloons */
+.balloon { position: absolute; width: 50px; height: 70px; border-radius: 50%; cursor: pointer; animation: floatUp 8s linear infinite; }
+@keyframes floatUp { 0% { transform: translateY(100vh); } 100% { transform: translateY(-100px); } }
+
+/* Confetti */
+.confetti { position: absolute; width: 10px; height: 10px; animation: confettiFall 3s linear infinite; }
+@keyframes confettiFall { 0% { top: -10px; transform: rotate(0deg); } 100% { top: 100vh; transform: rotate(360deg); } }
+
+/* Typing message */
+#message { font-size: 24px; margin: 20px; height: 30px; }
+
+/* Letters */
+.letter { display: none; margin: 20px; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; }
+
+button { padding: 10px 20px; margin: 10px; font-size: 18px; cursor: pointer; border-radius: 5px; border: none; background: #ff69b4; color: white; }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Kashvi! 💖</h1>
+
+<!-- Candle -->
+<div class="candle">
+    <div class="flame" id="flame"></div>
+</div>
+
+<!-- Typing love message -->
+<div id="message"></div>
+
+<!-- Letters -->
+<div class="letter" id="letter1">Dear Kashvi, you light up my life every day 💖</div>
+<div class="letter" id="letter2">You are my happiness, my joy, my everything 🌸</div>
+<div class="letter" id="letter3">I made this special site just for you! 🎉</div>
+<button onclick="nextLetter()">Next Letter ➡️</button>
+
+<!-- Mini-game instructions -->
+<p>🎮 Tap the hearts as fast as you can!</p>
+<div id="score">Score: 0</div>
+
+<!-- Music -->
+<audio id="birthdayMusic" autoplay loop>
+  <source src="man-mera.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// -------------------- Candle Blow --------------------
+const flame = document.getElementById('flame');
+flame.addEventListener('click', () => {
+    flame.style.display = 'none';
+    alert('Yay! You blew the candle! 🕯️🎉');
+});
+
+// -------------------- Falling Hearts --------------------
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+    heart.innerText = '❤️';
+    document.body.appendChild(heart);
+    // Mini-game: click hearts to score
+    heart.addEventListener('click', () => {
+        score += 1;
+        document.getElementById('score').innerText = 'Score: ' + score;
+        heart.remove();
+    });
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 500);
+
+// -------------------- Balloons --------------------
+function createBalloon() {
+    const balloon = document.createElement('div');
+    balloon.classList.add('balloon');
+    balloon.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+    balloon.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+    document.body.appendChild(balloon);
+    balloon.addEventListener('click', () => { balloon.remove(); });
+}
+setInterval(createBalloon, 2000);
+
+// -------------------- Confetti --------------------
+function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+}
+setInterval(createConfetti, 500);
+
+// -------------------- Typing Love Message --------------------
+const messages = ["I ❤️ You, Kashvi!", "You make my world brighter 🌸", "Happy Birthday, my love 💖"];
+let msgIndex = 0;
+let charIndex = 0;
+const messageDiv = document.getElementById('message');
+
+function typeMessage() {
+    if (charIndex < messages[msgIndex].length) {
+        messageDiv.innerHTML += messages[msgIndex][charIndex];
+        charIndex++;
+        setTimeout(typeMessage, 100);
+    } else {
+        setTimeout(() => {
+            charIndex = 0;
+            messageDiv.innerHTML = '';
+            msgIndex = (msgIndex + 1) % messages.length;
+            typeMessage();
+        }, 2000);
+    }
+}
+typeMessage();
+
+// -------------------- Letters Navigation --------------------
+let currentLetter = 1;
+function nextLetter() {
+    document.getElementById(`letter${currentLetter}`).style.display = 'none';
+    currentLetter++;
+    if(currentLetter > 3) { 
+        currentLetter = 1;
+        alert("🔒 Secret message unlocked! 💖 Check the hearts mini-game!");
+    }
+    document.getElementById(`letter${currentLetter}`).style.display = 'block';
+}
+
+// -------------------- Mini-game score --------------------
+let score = 0;
+
+// -------------------- Fireworks Effect --------------------
+function createFirework(x, y) {
+    for(let i=0;i<20;i++){
+        const f = document.createElement('div');
+        f.classList.add('confetti');
+        f.style.left = x + 'px';
+        f.style.top = y + 'px';
+        f.style.width = f.style.height = Math.random()*5 + 5 + 'px';
+        f.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+document.body.addEventListener('click', e => { createFirework(e.clientX, e.clientY); });
+</script>
+</body>
+</html>
